@@ -1,0 +1,308 @@
+:root {
+  --card-bg: #fff;
+  --muted: #64748b;
+  --lead: #0f172a;
+  --accent: #2563eb;
+  --border: rgba(16, 24, 40, 0.6);
+  --shadow: rgba(15, 23, 42, 0.6);
+  --card-border: rgba(16, 24, 40, 0.06); /* subtle border for separation */
+  --card-shadow: 0 6px 18px rgba(15, 23, 42, 0.06); /* default soft shadow */
+  --card-elevated-shadow: 0 18px 40px rgba(15, 23, 42, 0.16); /* hover / focus */
+}
+
+.posts-container {
+  max-width: 1100px;
+  margin: 1.25rem auto;
+  padding: 0 1rem;
+  padding-top: 1.5rem; /* breathing room from page top */
+  box-sizing: border-box;
+  font-family: "Roboto", "Helvetica", Arial, sans-serif;
+  color: var(--lead);
+
+  mat-list {
+    /* ensure grid fills container and columns behave */
+    width: 100%;
+    box-sizing: border-box;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(280px, 1fr)
+    ); // safer min for many screens
+    padding: 0;
+    margin: 0;
+    overflow: visible; /* allow lifted cards and shadows to escape */
+
+    /* Prevent overlap: ensure rows size to content and items align/stretch */
+    grid-auto-rows: auto;
+    align-items: start;
+    justify-items: stretch;
+  }
+
+  /* override Material list-item height / sizing so items can grow and don't force width */
+  mat-list-item,
+  .mat-list-item {
+    display: block !important;
+    height: auto !important;
+    min-height: 0 !important; /* prevent forced 48px minimum */
+    padding: 0 !important;
+    align-items: stretch !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+    min-width: 0 !important; /* allow items to shrink inside grid */
+    max-width: 100% !important;
+  }
+
+  /* internal wrapper if present */
+  mat-list-item .mat-list-item-content,
+  .mat-list-item .mat-list-item-content {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  /* Article preview card (allow natural height, full width) */
+  .article-preview {
+    position: relative;
+    z-index: 1;
+    background: var(--card-bg, #fff);
+    border-radius: 10px;
+    /* use fallback values in case variables are missing */
+    border: 1px solid var(--card-border, rgba(16, 24, 40, 0.06)); /* subtle border helps layout rhythm */
+    box-shadow: var(
+      --card-shadow,
+      0 6px 18px rgba(15, 23, 42, 0.06)
+    ); /* soft baseline shadow */
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    transition: transform 200ms ease, box-shadow 220ms ease, z-index 0s;
+    /* allow card height to grow with content */
+    min-height: 0; /* allow the card to size to content */
+    width: 100%; /* ensure card uses available width */
+    box-sizing: border-box; /* ensure padding doesn't change width */
+    min-width: 0; /* prevents content from forcing cell wider */
+    max-width: 100%;
+    margin: 0;
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        transform: translateY(-6px);
+        box-shadow: var(
+          --card-elevated-shadow,
+          0 18px 40px rgba(15, 23, 42, 0.16)
+        ); /* stronger lift on hover */
+        z-index: 6; /* raise above siblings so text/shadow not clipped */
+      }
+    }
+
+    /* keyboard focus for accessibility */
+    &:focus-within {
+      box-shadow: var(
+        --card-elevated-shadow,
+        0 18px 40px rgba(15, 23, 42, 0.16)
+      );
+      transform: translateY(-4px);
+      z-index: 6;
+      outline: none;
+    }
+  }
+
+  /* Optional: outlined variant (stronger border, flatter card) */
+  .article-preview--outlined {
+    background: var(--card-bg);
+    border: 1px solid rgba(16, 24, 40, 0.12); /* more visible border */
+    box-shadow: none;
+  }
+
+  .article-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .article-meta .left {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .article-meta img {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    flex-shrink: 0;
+  }
+
+  .info {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+  }
+
+  .author {
+    font-weight: 600;
+    color: var(--lead);
+    text-decoration: none;
+    font-size: 0.98rem;
+    margin-bottom: 2px;
+  }
+
+  .date {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  /* favorite badge (ensure exists even if button classes vary) */
+  .favorites .btn-fav,
+  .btn-fav {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #fff7ed;
+    color: #b45309;
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 0.85rem;
+    border: 1px solid rgba(180, 83, 9, 0.08);
+  }
+
+  /* general btn used in template */
+  .article-meta .btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--lead);
+    padding: 0.35rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    transition: background 120ms ease, transform 80ms ease;
+  }
+  .article-meta .btn:active {
+    transform: translateY(1px);
+  }
+  .article-meta .btn:hover {
+    background: rgba(37, 99, 235, 0.04);
+  }
+
+  .preview-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    padding-top: 0.25rem;
+  }
+
+  .preview-link h1 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--lead);
+    line-height: 1.2;
+  }
+
+  .preview-link p {
+    margin: 0 0 0.5rem 0;
+    color: #475569;
+    font-size: 0.95rem;
+    line-height: 1.45;
+    overflow: visible;
+    display: block;
+    max-height: none;
+  }
+
+  .read-more {
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  .tag-list {
+    list-style: none;
+    margin: 0.5rem 0 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tag-pill,
+  .tag-default {
+    font-size: 0.78rem;
+    color: #475569;
+    background: transparent;
+    border: 1px solid rgba(71, 85, 105, 0.08);
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+  }
+
+  mat-paginator {
+    display: flex;
+    justify-content: center;
+    margin: 1.25rem 0 2rem;
+  }
+
+  @media (max-width: 1024px) {
+    mat-list {
+      grid-template-columns: repeat(
+        auto-fit,
+        minmax(300px, 1fr)
+      ); // 2 columns on most tablets
+    }
+  }
+
+  @media (max-width: 820px) {
+    mat-list {
+      grid-template-columns: repeat(
+        auto-fit,
+        minmax(260px, 1fr)
+      ); // fallback for small tablets
+    }
+  }
+
+  @media (max-width: 640px) {
+    padding: 0 0.75rem;
+    padding-top: 1rem;
+
+    .article-preview {
+      padding: 0.75rem;
+      min-height: 0; /* removed enforced mobile min-height so cards expand naturally */
+    }
+
+    .preview-link h1 {
+      font-size: 1rem;
+    }
+    .tag-list {
+      gap: 0.4rem;
+    }
+  }
+}
+
+@media (max-width: 640px) {
+  .posts-container {
+    padding: 0 0.75rem;
+    padding-top: 1rem; /* slightly smaller top padding on very small screens */
+
+    .article-preview {
+      padding: 0.75rem;
+      min-height: 0; /* removed enforced mobile min-height so cards expand naturally */
+    }
+
+    .preview-link h1 {
+      font-size: 1rem;
+    }
+    .tag-list {
+      gap: 0.4rem;
+    }
+  }
+}

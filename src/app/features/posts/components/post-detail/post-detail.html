@@ -1,0 +1,60 @@
+@if (post$ | async; as post) {
+<div class="article-page">
+
+    <!-- Banner -->
+    <div class="banner">
+        <div class="container">
+            <h1>{{ post.title }}</h1>
+
+            <div class="article-meta">
+                <img [src]="post.author?.image || defaultImage" />
+                <div class="info">
+                    <a class="author">{{ post.author?.username }}</a>
+                    <span class="date">{{ post.createdAt | date: 'longDate' }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page -->
+    <div class="container page">
+        <div class="row article-content">
+            <div class="col-md-12">
+                <p>{{ post.body }}</p>
+            </div>
+        </div>
+
+        @if (post.tagList?.length) {
+        <ul class="tag-list">
+            @for (tag of post.tagList; track tag) {
+            <li class="tag-default tag-pill tag-outline">{{ tag }}</li>
+            }
+        </ul>
+        }
+
+        <hr />
+
+        <!-- Comments -->
+        <div class="row">
+            <div class="col-xs-12 col-md-8 offset-md-2">
+                @if (post.comments?.length) {
+                @for (comment of post.comments; track comment.id) {
+                <div class="card">
+                    <div class="card-block">
+                        <p class="card-text">{{ comment.body }}</p>
+                    </div>
+                    <div class="card-footer">
+                        <img [src]="comment.author.image" class="comment-author-img" />
+                        <a class="comment-author">{{ comment.author.username }}</a>
+                        <span class="date">{{ comment.createdAt | date: 'mediumDate' }}</span>
+                    </div>
+                </div>
+                }
+                } @else {
+                <p class="text-xs-center text-muted">No comments yet.</p>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+}

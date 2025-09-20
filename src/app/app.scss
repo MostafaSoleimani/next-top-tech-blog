@@ -1,0 +1,122 @@
+:root {
+  /* replaced header colors with dark-blue theme and lighter text for contrast */
+  --header-bg: linear-gradient(
+    180deg,
+    #07132a 0%,
+    #01203f 100%
+  ); /* dark blue gradient */
+  --header-border: rgba(255, 255, 255, 0.06);
+  --header-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --brand-color: #f8fafc; /* light brand text for contrast */
+  --link-color: rgba(255, 255, 255, 0.9);
+  --link-hover: #a5b4fc; /* subtle light accent on hover */
+  --container-max: 1100px;
+}
+
+/* global container used in header */
+.app-header .container,
+.app-header .container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  box-sizing: border-box;
+}
+
+/* skip link (for keyboard users) */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  width: auto;
+  height: auto;
+  padding: 0.5rem 0.75rem;
+  background: #111827;
+  color: #fff;
+  border-radius: 4px;
+  z-index: 9999;
+  text-decoration: none;
+}
+
+/* header bar */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  /* use safe fallback to match new dark theme */
+  background: var(--header-bg, #07132a);
+  border-bottom: 1px solid var(--header-border);
+  box-shadow: var(--header-shadow);
+}
+
+/* brand */
+.brand {
+  color: var(
+    --brand-color,
+    #f8fafc
+  ); /* fallback if --brand-color is not defined */
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.125rem;
+  letter-spacing: 0.2px;
+  display: inline-block;
+}
+
+/* primary nav */
+.primary-nav {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap; /* allow wrapping on small screens */
+}
+
+.primary-nav a {
+  color: var(
+    --link-color,
+    rgba(255, 255, 255, 0.9)
+  ); /* fallback if --link-color is not defined */
+  text-decoration: none;
+  padding: 0.35rem 0.5rem;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  transition: color 120ms ease, background 120ms ease;
+  cursor: pointer;
+}
+.primary-nav a:hover,
+.primary-nav a.active {
+  color: var(--link-hover);
+  background: rgba(37, 99, 235, 0.06);
+}
+
+/* make header slightly smaller on small screens */
+@media (max-width: 640px) {
+  .app-header .container {
+    height: 56px;
+    padding: 0 0.75rem;
+  }
+  .brand {
+    font-size: 1rem;
+  }
+  .primary-nav a {
+    padding: 0.25rem 0.4rem;
+    font-size: 0.9rem;
+  }
+}
+
+/* ensure main content isn't hidden under header in very old browsers;
+   most routes already added top padding, but keep safe fallback */
+main {
+  box-sizing: border-box;
+  /* if header is sticky, content flows below it; this keeps a small safe gap */
+  padding-top: 0;
+}

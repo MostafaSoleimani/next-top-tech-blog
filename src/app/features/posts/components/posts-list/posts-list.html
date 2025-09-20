@@ -1,0 +1,41 @@
+<div class="posts-container">
+    @if (loading$ | async) {
+    <p>Loading posts...</p>
+    } @else {
+    <mat-list>
+        @for (post of posts$ | async; track post.slug) {
+        <mat-list-item>
+            <article class="article-preview" role="article">
+                <div class="article-meta">
+                    <img [src]="post.author.image" (error)="$any($event.target).src = defaultImage"
+                        alt="{{ post.author.username }}" />
+                    <div class="info">
+                        <div class="author">{{post.author.username}}</div>
+                        <span class="date">{{post.createdAt}}</span>
+                    </div>
+                    <button class="btn btn-outline-primary btn-sm pull-xs-right">
+                        <i class="ion-heart"></i> {{post.favoritesCount}}
+                    </button>
+                </div>
+                <a [routerLink]="'/posts/' + post.slug" class="preview-link">
+                    <h1>{{post.slug}}</h1>
+                    <p>{{post.description}}</p>
+                    <span class="read-more">Read more...</span>
+                    <ul class="tag-list">
+                        @for(tag of post.tagList; track tag) {
+                        <li class="tag-default tag-pill tag-outline">{{tag}}</li>
+                        }
+                    </ul>
+                </a>
+            </article>
+        </mat-list-item>
+        }
+    </mat-list>
+
+    @if (((total$ | async) ?? 0) >= 10) {
+    <mat-paginator [length]="(total$ | async) ?? 0" [pageSize]="pageSize" [pageIndex]="pageIndex"
+        (page)="onPageChange($event)">
+    </mat-paginator>
+    }
+    }
+</div>
