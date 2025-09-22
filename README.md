@@ -55,7 +55,7 @@ Copy that token into your Angular app config.
 In app.config.ts add a provider like this:
 
 ```
-{ provide: 'API_TOKEN', useValue: 'PASTE_YOUR_TOKEN_HERE' }
+const apiToken = 'PASTE_YOUR_TOKEN_HERE' 
 ```
 
 In PostsService, you can inject this token and add it to request headers for authenticated requests (comments, posting, etc.).
